@@ -45,7 +45,7 @@ node -e "
   process.stdout.write(JSON.stringify(spec, null, 2) + '\n');
 " > "$outdir/webhook.json"
 
-pnpm prettier --write "$outdir/engine.json" "$outdir/service.json" "$outdir/webhook.json" --log-level warn
+pnpm prettier --write "$outdir/engine.json" "$outdir/service.json" "$outdir/webhook.json" --config .prettierrc --log-level warn
 
 if $check_mode; then
   drift=false
