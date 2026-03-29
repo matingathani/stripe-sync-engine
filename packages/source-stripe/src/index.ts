@@ -23,6 +23,9 @@ import type { ResourceConfig } from './types.js'
 import { makeClient } from './client.js'
 import { fetchWithProxy } from './transport.js'
 
+const apiFetch: typeof globalThis.fetch = (input, init) =>
+  fetchWithProxy(input as URL | string, init ?? {})
+
 // MARK: - Spec
 
 export const spec = z.object({
@@ -112,7 +115,7 @@ const source = {
       {
         apiVersion: config.api_version ?? '2020-08-27',
       },
-      fetchWithProxy as typeof globalThis.fetch
+      apiFetch
     )
     const registry = buildResourceRegistry(
       resolved.spec,
@@ -175,7 +178,7 @@ const source = {
       {
         apiVersion: config.api_version ?? '2020-08-27',
       },
-      fetchWithProxy as typeof globalThis.fetch
+      apiFetch
     )
     const registry = buildResourceRegistry(
       resolved.spec,
