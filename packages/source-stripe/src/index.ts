@@ -76,7 +76,6 @@ function clientConfig(config: Config): StripeClientConfig {
   return { apiKey: config.api_key, baseUrl: config.base_url }
 }
 
-
 /** Raw webhook payload requiring signature verification. */
 export type WebhookInput = {
   body: string | Buffer
