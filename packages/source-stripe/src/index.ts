@@ -21,6 +21,7 @@ import type { StripeWebSocketClient, StripeWebhookEvent } from './src-websocket.
 import { createStripeWebSocketClient } from './src-websocket.js'
 import type { ResourceConfig } from './types.js'
 import { makeClient } from './client.js'
+import { fetchWithProxy } from './transport.js'
 
 // MARK: - Spec
 
@@ -107,9 +108,12 @@ const source = {
   },
 
   async discover({ config }) {
-    const resolved = await resolveOpenApiSpec({
-      apiVersion: config.api_version ?? '2020-08-27',
-    })
+    const resolved = await resolveOpenApiSpec(
+      {
+        apiVersion: config.api_version ?? '2020-08-27',
+      },
+      fetchWithProxy as typeof globalThis.fetch
+    )
     const registry = buildResourceRegistry(
       resolved.spec,
       config.api_key,
@@ -167,9 +171,12 @@ const source = {
 
   async *read({ config, catalog, state }, $stdin?) {
     const stripe = makeClient(config)
-    const resolved = await resolveOpenApiSpec({
-      apiVersion: config.api_version ?? '2020-08-27',
-    })
+    const resolved = await resolveOpenApiSpec(
+      {
+        apiVersion: config.api_version ?? '2020-08-27',
+      },
+      fetchWithProxy as typeof globalThis.fetch
+    )
     const registry = buildResourceRegistry(
       resolved.spec,
       config.api_key,
